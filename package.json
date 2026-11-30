@@ -1,0 +1,11 @@
+{
+  "name": "lab-7-bubble-sort-release-automation",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "release": "semantic-release"
+  },
+  "devDependencies": {
+    "semantic-release": "25.0.9"
+  }
+}

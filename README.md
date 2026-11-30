@@ -65,3 +65,30 @@ The test suite checks:
 
 - The current function name is bbs.
 - The algorithm mutates the input list in place.
+
+## Dependency updates
+
+Renovate runs weekly and on pushes to `main`. It checks the pinned Python
+development dependency and the npm release tooling, then opens separate
+dependency pull requests. You can also start it from the **Actions** tab with
+the **Renovate** workflow's **Run workflow** button.
+
+The workflow uses `GITHUB_TOKEN` by default. In the repository's Actions
+settings, enable **Allow GitHub Actions to create and approve pull requests**.
+Alternatively, add a repository secret named `RENOVATE_TOKEN` with permission
+to create pull requests; that token is preferred because its pull requests can
+trigger workflows without manual approval.
+
+## Semantic releases
+
+The **Release** workflow runs on pushes to `main` and creates GitHub releases
+with `v`-prefixed tags. It uses Conventional Commits to choose the next
+version:
+
+- `fix: ...` creates a patch release.
+- `feat: ...` creates a minor release.
+- A commit containing `BREAKING CHANGE:` in its footer, or using `!` after
+  its type (for example, `feat!: ...`), creates a major release.
+
+The release workflow requires no npm publishing credentials; it publishes
+GitHub releases using the repository's `GITHUB_TOKEN`.
