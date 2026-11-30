@@ -47,3 +47,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 30-11-2026 13:40
 - **Prompt**: On any old github project you have worked on do the following:  - setup renovate bot and have it run at least once to open up some PRs - setup semantic release and have it create the following with their release tags:  - 1 patch update - 1 minor update - 1 major update   im practicing this and want to use this old repo as a test object  finish this
 
+### 30-11-2026 13:56
+- **Prompt**: what is left to do
+
