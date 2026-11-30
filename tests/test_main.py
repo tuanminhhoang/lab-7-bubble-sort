@@ -1,6 +1,6 @@
 import pytest
 
-from main import bbs
+from main import bbs, bbs_animated
 
 
 @pytest.fixture
@@ -48,3 +48,33 @@ def test_bbs_mutates_input_and_yields_snapshots():
     assert numbers == [1, 2, 3, 4]
     assert frames[-1][0] == numbers
     assert all(frame[0] is not numbers for frame in frames)
+
+
+def test_bbs_animated_uses_configurable_delay(monkeypatch):
+    delays = []
+
+    class FakeLive:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def update(self, frame):
+            pass
+
+    monkeypatch.setattr("main.Live", FakeLive)
+    monkeypatch.setattr("main.time.sleep", delays.append)
+
+    bbs_animated([2, 1], delay=0.25)
+
+    assert delays
+    assert all(delay == 0.25 for delay in delays)
+
+
+def test_bbs_animated_rejects_negative_delay():
+    with pytest.raises(ValueError, match="delay must be non-negative"):
+        bbs_animated([2, 1], delay=-0.1)

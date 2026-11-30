@@ -32,12 +32,15 @@ def render_frame(step: list[int], a: int | None, b: int | None) -> Group:
         lines.append(Text(f'{"█" * n} ({n})', style=style))
     return Group(*lines)
 
-def bbs_animated(numbers: list[int]) -> None:
+def bbs_animated(numbers: list[int], delay: float = 0.5) -> None:
     """Animate bubble sort in-place in the terminal."""
+    if delay < 0:
+        raise ValueError("delay must be non-negative")
+
     with Live(render_frame(numbers, None, None), console=console, refresh_per_second=20, screen=False) as live:
         for step, a, b in bbs(numbers):
             live.update(render_frame(step, a, b))
-            time.sleep(0.5)
+            time.sleep(delay)
 
 if __name__ == "__main__":
     bbs_animated(numbers)
