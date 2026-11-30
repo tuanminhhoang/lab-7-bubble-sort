@@ -38,3 +38,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 29-03-2026 11:36
 - **Prompt**: document my main.py, and then update prompt hostory
 
+### 30-11-2026 13:26
+- **Prompt**: On any old github project you have worked on do the following:  - setup renovate bot and have it run at least once to open up some PRs - setup semantic release and have it create the following with their release tags:  - 1 patch update - 1 minor update - 1 major update   im practicing this and want to use this old repo as a test object  help me
+
