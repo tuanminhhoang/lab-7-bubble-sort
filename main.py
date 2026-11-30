@@ -13,11 +13,11 @@ console = Console()
 
 def bbs(numbers: list[int]) -> Iterator[tuple[list[int], int | None, int | None]]:
     """Yield list states during bubble-sort comparisons."""
-    yield numbers, None, None
+    yield numbers.copy(), None, None
     while True:
         swap = 0
         for i in range(len(numbers) - 1):
-            yield numbers, i, i + 1
+            yield numbers.copy(), i, i + 1
             if numbers[i] > numbers[i + 1]:
                 numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]
                 swap += 1
@@ -39,4 +39,5 @@ def bbs_animated(numbers: list[int]) -> None:
             live.update(render_frame(step, a, b))
             time.sleep(0.5)
 
-bbs_animated(numbers)
+if __name__ == "__main__":
+    bbs_animated(numbers)
